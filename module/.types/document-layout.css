@@ -1,0 +1,401 @@
+/* 石冢手札 · 通用卷宗样式（NPC / 地点 / 怪物 / 物品详情共用，完整适配明暗主题） */
+.tomb-dossier {
+  container-type: inline-size;
+  --tomb-paper: #faf7f0;
+  --tomb-paper-deep: #f1eadc;
+  --tomb-surface: #ffffff;
+  --tomb-ink: #261f18;
+  --tomb-ink-soft: #594e41;
+  --tomb-ink-muted: #847766;
+  --tomb-border: #dfd5c3;
+  --tomb-border-strong: #c8b99e;
+  --tomb-cinnabar: #a83b31;
+  --tomb-cinnabar-soft: rgba(168, 59, 49, 0.11);
+  --tomb-bronze: #9a6a2a;
+  --tomb-bronze-soft: rgba(154, 106, 42, 0.13);
+  --tomb-jade: #3c6659;
+  --tomb-jade-soft: rgba(60, 102, 89, 0.12);
+  --tomb-stage: radial-gradient(ellipse at 50% 35%, rgba(206, 163, 98, 0.24) 0%, #efe7d7 68%, #e5dac6 100%);
+  --tomb-stage-eerie: radial-gradient(ellipse at 50% 35%, rgba(168, 59, 49, 0.14) 0%, #ede6d9 66%, #e1d7c6 100%);
+  --tomb-shadow: 0 8px 24px rgba(38, 31, 24, 0.08);
+
+  position: relative;
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--tomb-border);
+  background: linear-gradient(180deg, var(--tomb-paper) 0%, var(--tomb-paper-deep) 100%);
+  color: var(--tomb-ink);
+  box-shadow: var(--tomb-shadow);
+  line-height: 1.7;
+  overflow: hidden;
+}
+
+.dark .tomb-dossier {
+  --tomb-paper: #1d1a17;
+  --tomb-paper-deep: #151310;
+  --tomb-surface: #25211c;
+  --tomb-ink: #efe7d8;
+  --tomb-ink-soft: #c1b6a4;
+  --tomb-ink-muted: #8d8271;
+  --tomb-border: #332d26;
+  --tomb-border-strong: #4a4034;
+  --tomb-cinnabar: #d45b4f;
+  --tomb-cinnabar-soft: rgba(212, 91, 79, 0.17);
+  --tomb-bronze: #d6a45b;
+  --tomb-bronze-soft: rgba(214, 164, 91, 0.17);
+  --tomb-jade: #6fa896;
+  --tomb-jade-soft: rgba(111, 168, 149, 0.16);
+  --tomb-stage: radial-gradient(ellipse at 50% 35%, rgba(214, 164, 91, 0.2) 0%, #221e18 65%, #151310 100%);
+  --tomb-stage-eerie: radial-gradient(ellipse at 50% 35%, rgba(212, 91, 79, 0.18) 0%, #211b19 64%, #141110 100%);
+  --tomb-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+.tomb-dossier::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--tomb-bronze), var(--tomb-cinnabar) 55%, transparent);
+  pointer-events: none;
+}
+
+.tomb-dossier.is-monster::before {
+  background: linear-gradient(90deg, var(--tomb-cinnabar), #6b352f 60%, transparent);
+}
+
+.tomb-dossier.is-location::before {
+  background: linear-gradient(90deg, var(--tomb-jade), var(--tomb-bronze) 65%, transparent);
+}
+
+.tomb-dossier *,
+.tomb-dossier *::before,
+.tomb-dossier *::after {
+  box-sizing: border-box;
+}
+
+/* 双栏图文抬头 */
+.dossier-split {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.dossier-split.is-item {
+  grid-template-columns: 164px minmax(0, 1fr);
+}
+
+.dossier-frame {
+  position: relative;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--tomb-border-strong);
+  background: var(--tomb-stage);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.dossier-frame.is-portrait {
+  padding: 10px 8px 0;
+}
+
+.dossier-frame.is-portrait::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 26px;
+  background: linear-gradient(180deg, transparent, var(--tomb-paper-deep));
+  pointer-events: none;
+}
+
+.dossier-frame.is-eerie {
+  background: var(--tomb-stage-eerie);
+}
+
+.dossier-frame::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--tomb-bronze) 26%, transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 宽幅场景头图（地点） */
+.location-banner {
+  position: relative;
+  border-radius: 12px;
+  border: 1px solid var(--tomb-border-strong);
+  overflow: hidden;
+  background: var(--tomb-paper-deep);
+}
+
+.location-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dossier-meta {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.tomb-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--tomb-border-strong);
+  background: color-mix(in srgb, var(--tomb-surface) 88%, transparent);
+  color: var(--tomb-ink-soft);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.tomb-tag.is-cinnabar {
+  border-color: color-mix(in srgb, var(--tomb-cinnabar) 48%, transparent);
+  background: color-mix(in srgb, var(--tomb-paper) 82%, var(--tomb-cinnabar-soft));
+  color: var(--tomb-cinnabar);
+}
+
+.tomb-tag.is-bronze {
+  border-color: color-mix(in srgb, var(--tomb-bronze) 48%, transparent);
+  background: color-mix(in srgb, var(--tomb-paper) 82%, var(--tomb-bronze-soft));
+  color: var(--tomb-bronze);
+}
+
+.tomb-tag.is-jade {
+  border-color: color-mix(in srgb, var(--tomb-jade) 48%, transparent);
+  background: color-mix(in srgb, var(--tomb-paper) 82%, var(--tomb-jade-soft));
+  color: var(--tomb-jade);
+}
+
+.dossier-title {
+  margin: 0;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  font-size: clamp(24px, 4.5cqi, 32px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.1em;
+  color: var(--tomb-ink);
+  overflow-wrap: anywhere;
+}
+
+.dossier-lead {
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--tomb-ink-soft);
+}
+
+/* 参数铭牌条 */
+.spec-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.spec-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--tomb-border);
+  background: var(--tomb-surface);
+}
+
+.spec-pill span {
+  font-size: 11px;
+  color: var(--tomb-ink-muted);
+}
+
+.spec-pill strong {
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--tomb-ink);
+}
+
+.spec-pill.is-highlight strong {
+  color: var(--tomb-cinnabar);
+}
+
+.spec-pill.is-bronze strong {
+  color: var(--tomb-bronze);
+}
+
+/* 内容分区卡片 */
+.dossier-section {
+  display: grid;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 11px;
+  border: 1px solid var(--tomb-border);
+  background: var(--tomb-surface);
+  min-width: 0;
+}
+
+.section-label {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--tomb-ink);
+}
+
+.section-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--tomb-bronze);
+  flex-shrink: 0;
+}
+
+.dossier-body {
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--tomb-ink-soft);
+}
+
+.exit-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exit-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--tomb-border-strong);
+  background: var(--tomb-paper-deep);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.injury-strip {
+  padding: 7px 11px;
+  border-radius: 7px;
+  border-left: 3px solid var(--tomb-cinnabar);
+  background: var(--tomb-cinnabar-soft);
+  color: var(--tomb-cinnabar);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.effect-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.effect-chip {
+  padding: 2px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--tomb-border-strong);
+  background: var(--tomb-paper-deep);
+  color: var(--tomb-ink-soft);
+  font-size: 12px;
+}
+
+/* 主持秘密折叠页 */
+.gm-drawer {
+  padding: 12px 15px;
+  border-radius: 11px;
+  border: 1px dashed var(--tomb-border-strong);
+  background: color-mix(in srgb, var(--tomb-paper-deep) 65%, var(--tomb-surface));
+}
+
+.gm-drawer summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--tomb-bronze);
+  list-style: none;
+}
+
+.gm-drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.gm-drawer-body {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--tomb-border);
+  font-size: 13px;
+  color: var(--tomb-ink-soft);
+}
+
+.attack-list {
+  display: grid;
+  gap: 7px;
+}
+
+.attack-row {
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--tomb-border);
+  background: var(--tomb-surface);
+}
+
+.attack-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.attack-dmg {
+  color: var(--tomb-cinnabar);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.attack-desc {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--tomb-ink-muted);
+}
+
+@container (max-width: 480px) {
+  .dossier-split,
+  .dossier-split.is-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dossier-frame {
+    max-width: 200px;
+    margin: 0 auto;
+  }
+}

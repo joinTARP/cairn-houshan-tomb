@@ -1,0 +1,108 @@
+<article class="detail{{#unless values.alive}} is-fallen{{/unless}}">
+  <header class="hero">
+    <div class="portrait">
+      <tarp-image field="image" image-aspect="2:3" alt="{{name}}"></tarp-image>
+    </div>
+
+    <div class="profile">
+      <div class="title-block">
+        <div class="title-row">
+          <h1 class="name">{{name}}</h1>
+          {{#if display.hasLight}}<span class="state-mark is-warm">持光</span>{{/if}}
+          {{#unless values.alive}}<span class="state-mark is-danger">已阵亡</span>{{/unless}}
+        </div>
+        {{#if description}}
+          <div class="desc"><tarp-markdown field="description"></tarp-markdown></div>
+        {{/if}}
+      </div>
+
+      <div class="stats" aria-label="核心属性">
+        <div class="stat{{#if display.strDamaged}} is-damaged{{/if}}">
+          <span class="stat-label">力量</span>
+          <strong class="stat-val">{{field "attributes.strength"}}</strong>
+          <span class="stat-cap">上限 {{field "max_attributes.strength"}}</span>
+        </div>
+        <div class="stat{{#if display.dexDamaged}} is-damaged{{/if}}">
+          <span class="stat-label">敏捷</span>
+          <strong class="stat-val">{{field "attributes.dexterity"}}</strong>
+          <span class="stat-cap">上限 {{field "max_attributes.dexterity"}}</span>
+        </div>
+        <div class="stat{{#if display.wilDamaged}} is-damaged{{/if}}">
+          <span class="stat-label">意志</span>
+          <strong class="stat-val">{{field "attributes.willpower"}}</strong>
+          <span class="stat-cap">上限 {{field "max_attributes.willpower"}}</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">护甲</span>
+          <strong class="stat-val">{{field "armor"}}</strong>
+          <span class="stat-cap">上限 3</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" aria-label="体力与状态">
+    <div class="section-head">
+      <h2>体力</h2>
+      <div class="hp-num">
+        <strong>{{field "hp"}}</strong>
+        <span class="dim">/ {{field "max_hp"}}</span>
+      </div>
+    </div>
+    <div class="meter-track" role="progressbar" aria-valuenow="{{values.hp}}" aria-valuemin="0" aria-valuemax="{{values.max_hp}}" aria-label="当前体力">
+      <div class="meter-fill{{#if values.overburdened}} is-empty{{/if}}" style="width: {{display.hpPercent}}%;"></div>
+    </div>
+
+    {{#if values.injury.state}}
+      <div class="injury">{{values.injury.state}}</div>
+    {{/if}}
+
+    {{#if display.hasConditions}}
+      <div class="conditions">
+        {{#if values.overburdened}}<span class="tag is-danger">满载 · 体力为 0</span>{{/if}}
+        {{#if values.deprived}}<span class="tag is-warn">匮乏</span>{{/if}}
+        {{#if values.hungry}}<span class="tag is-warn">饥饿</span>{{/if}}
+        {{#if values.sleep_deprived}}<span class="tag is-warn">缺乏睡眠</span>{{/if}}
+        {{#each values.effects}}<span class="tag">{{this}}</span>{{/each}}
+      </div>
+    {{/if}}
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>随身行装</h2>
+      <span class="pack-count{{#if values.overburdened}} is-danger{{else}}{{#if display.packTight}} is-warn{{/if}}{{/if}}">{{display.packSummary}}</span>
+    </div>
+    <tarp-item-grid field="equipment" reference-field="item" quantity-field="quantity" capacity="10" label="随身行装"></tarp-item-grid>
+  </section>
+
+  {{#if values.scars.length}}
+    <details class="section scars" open>
+      <summary>
+        <span>伤疤记录</span>
+        <span class="dim">{{values.scars.length}} 项</span>
+      </summary>
+      <div class="scar-list">
+        {{#each values.scars}}
+          <article class="scar-item{{#if resolved}} is-resolved{{/if}}">
+            <div class="scar-head">
+              <strong>伤疤 · {{damage}}</strong>
+              <span class="dim">{{#if resolved}}已恢复／消耗{{else}}未恢复{{/if}}</span>
+            </div>
+            <p class="scar-desc">{{description}}</p>
+            <p class="scar-rec">恢复条件：{{recovery}}</p>
+          </article>
+        {{/each}}
+      </div>
+    </details>
+  {{/if}}
+
+  {{#if body}}
+    <section class="section">
+      <div class="section-head">
+        <h2>人物经历</h2>
+      </div>
+      <div class="story"><tarp-markdown field="body"></tarp-markdown></div>
+    </section>
+  {{/if}}
+</article>

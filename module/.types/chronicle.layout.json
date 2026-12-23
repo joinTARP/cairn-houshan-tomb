@@ -1,0 +1,43 @@
+{
+  "detail": {
+    "type": "grid",
+    "columns": 2,
+    "fields": [
+      "secret_door_found",
+      "cold_light_read",
+      "clues",
+      "treasures_secured"
+    ],
+    "order": [
+      "fields",
+      "body"
+    ]
+  },
+  "sheet": {
+    "type": "handlebars",
+    "templateFile": ".types/chronicle-sheet.hbs",
+    "styleFile": ".types/chronicle-sheet.css"
+  },
+  "card": {
+    "image": "none",
+    "descriptionLines": 2,
+    "fields": []
+  },
+  "displayFields": {
+    "clueCount": {
+      "type": "number",
+      "label": "线索数",
+      "compute": "self => (self.clues ?? []).length"
+    },
+    "hasDiscovery": {
+      "type": "boolean",
+      "label": "存在关键发现",
+      "compute": "self => Boolean(self.secret_door_found || self.cold_light_read)"
+    },
+    "treasureCount": {
+      "type": "number",
+      "label": "珍宝数",
+      "compute": "self => (self.treasures_secured ?? []).length"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "detail": {
+    "type": "split",
+    "columns": 1,
+    "fields": [
+      "elapsed_minutes",
+      "tomb_omen",
+      "adventure_result",
+      "ending_reason"
+    ],
+    "contentFields": [
+      "scenes"
+    ],
+    "order": [
+      "fields",
+      "description",
+      "body"
+    ]
+  },
+  "sheet": {
+    "type": "handlebars",
+    "templateFile": ".types/world-sheet.hbs",
+    "styleFile": ".types/world-sheet.css"
+  },
+  "card": {
+    "image": "none",
+    "descriptionLines": 2,
+    "fields": [
+      "elapsed_minutes",
+      "adventure_result"
+    ]
+  },
+  "displayFields": {
+    "elapsed": {
+      "type": "text",
+      "label": "经过时间",
+      "compute": "self => `${self.elapsed_minutes ?? 0} 分钟`"
+    },
+    "turnLabel": {
+      "type": "text",
+      "label": "探索回合",
+      "compute": "self => `第 ${self.exploration_turn ?? 0} 回合`"
+    },
+    "activity": {
+      "type": "text",
+      "label": "活动状态",
+      "compute": "self => { if (self.adventure_result && self.adventure_result !== '进行中') return self.ending_reason && self.ending_reason !== '未结束' ? `${self.adventure_result} · ${self.ending_reason}` : self.adventure_result; const acts = [...new Set((self.scenes ?? []).map(scene => scene.activity).filter(Boolean))]; return acts.length ? acts.join(' / ') : '墓门外整备'; }"
+    },
+    "partyProgress": {
+      "type": "text",
+      "label": "队伍进展",
+      "compute": "self => { const entered = (self.entered_party ?? []).length; const escaped = (self.escaped_party ?? []).length; if (entered === 0) return ''; if (escaped === 0) return `墓内 ${entered} 人`; return `已离墓 ${escaped} / ${entered} 人`; }"
+    },
+    "isCombat": {
+      "type": "boolean",
+      "label": "战斗中",
+      "compute": "self => (self.scenes ?? []).some(scene => scene.activity === '战斗')"
+    },
+    "isRest": {
+      "type": "boolean",
+      "label": "休整中",
+      "compute": "self => !(self.scenes ?? []).some(scene => scene.activity === '战斗') && (self.scenes ?? []).some(scene => scene.activity === '休息')"
+    },
+    "isVictory": {
+      "type": "boolean",
+      "label": "已通关",
+      "compute": "self => self.adventure_result === '通关'"
+    },
+    "isDefeat": {
+      "type": "boolean",
+      "label": "已失败",
+      "compute": "self => self.adventure_result === '失败'"
+    },
+    "hasMultipleScenes": {
+      "type": "boolean",
+      "label": "存在多个分队场景",
+      "compute": "self => (self.scenes ?? []).length > 1"
+    }
+  }
+}

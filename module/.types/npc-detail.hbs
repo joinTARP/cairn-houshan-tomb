@@ -1,0 +1,38 @@
+<article class="tomb-dossier">
+  <header class="dossier-split">
+    <div class="dossier-frame is-portrait">
+      <tarp-image field="image" image-aspect="2:3" alt="{{name}}"></tarp-image>
+    </div>
+    <div class="dossier-meta">
+      <div class="tag-row">
+        {{#if values.role}}<span class="tomb-tag is-bronze">{{field "role"}}</span>{{/if}}
+      </div>
+      <h1 class="dossier-title">{{name}}</h1>
+      {{#if description}}
+        <div class="dossier-lead"><tarp-markdown field="description"></tarp-markdown></div>
+      {{/if}}
+      {{#if values.known_injury}}
+        <div class="injury-strip">可见伤势：{{field "known_injury"}}</div>
+      {{/if}}
+      {{#if values.effects.length}}
+        <div class="effect-chips">
+          {{#each values.effects}}<span class="effect-chip">{{this}}</span>{{/each}}
+        </div>
+      {{/if}}
+    </div>
+  </header>
+
+  {{#if body}}
+    <section class="dossier-section">
+      <h2 class="section-label">人物志</h2>
+      <div class="dossier-body"><tarp-markdown field="body"></tarp-markdown></div>
+    </section>
+  {{/if}}
+
+  {{#if values.gmSecret}}
+    <details class="gm-drawer">
+      <summary><span>主持资料</span><span>仅主持可见</span></summary>
+      <div class="gm-drawer-body"><tarp-markdown field="gmSecret"></tarp-markdown></div>
+    </details>
+  {{/if}}
+</article>

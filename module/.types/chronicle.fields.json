@@ -1,0 +1,40 @@
+{
+  "designation": "world_state",
+  "name": "古墓残卷",
+  "description": "随探索逐步拼合的古墓暗线线索、秘门发现与珍宝收获。",
+  "fields": {
+    "clues": {
+      "type": "list",
+      "label": "已拼合的线索",
+      "required": true,
+      "mutable": true,
+      "item": {
+        "type": "text"
+      }
+    },
+    "secret_door_found": {
+      "type": "boolean",
+      "label": "已揭开耳室暗门",
+      "required": true,
+      "mutable": true
+    },
+    "cold_light_read": {
+      "type": "boolean",
+      "label": "已以冷光辨读暗字",
+      "required": true,
+      "mutable": true
+    },
+    "treasures_secured": {
+      "type": "list",
+      "label": "已入手的古墓珍宝",
+      "required": true,
+      "mutable": true,
+      "item": {
+        "type": "reference",
+        "targets": [
+          "item"
+        ]
+      }
+    }
+  }
+}

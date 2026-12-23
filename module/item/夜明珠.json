@@ -1,0 +1,39 @@
+{
+  "category": "宝藏",
+  "gmSecret": "不耗燃料，照亮约 3 米，遮光用 state.active 记录。冷光本身不是法术，也不驱鬼，但在没有火把和油灯的暗处，珠光能照出墓壁与石棺上用荧光朱砂写的暗字；明火亮着时这些字看不见。各处暗字见对应地点 gmSecret。占 1 格，值钱，取走不引追杀，也不是通关条件。",
+  "discovered": false,
+  "name": "夜明珠",
+  "description": "一颗发冷青光的珠子，只照亮身旁约 3 米，不耗燃料，用厚布包住可遮光。占 1 格。",
+  "image": "assets/item/夜明珠.webp",
+  "body": "珠子没有温度，点不了火。明火全灭时，它的冷光能照出一些火光下看不见的石壁暗痕。带出墓外同样很值钱。",
+  "base_slots": 1,
+  "instance": {
+    "fields": {
+      "slots": {
+        "type": "number",
+        "label": "占格",
+        "compute": "$definition.base_slots"
+      },
+      "active": {
+        "type": "boolean",
+        "label": "开启／遮光记录",
+        "required": true,
+        "mutable": true
+      },
+      "lit": {
+        "type": "boolean",
+        "label": "正在照明",
+        "compute": "$item.active"
+      },
+      "light_state": {
+        "type": "text",
+        "label": "光源状态",
+        "compute": "$item.active ? '冷光照明' : '已遮光'"
+      }
+    },
+    "display": [
+      "light_state",
+      "slots"
+    ]
+  }
+}

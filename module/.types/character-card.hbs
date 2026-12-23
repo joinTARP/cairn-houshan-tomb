@@ -1,0 +1,18 @@
+<article class="char-card">
+  <div class="char-media">
+    <tarp-image field="image" image-aspect="2:3" alt="{{name}}"></tarp-image>
+  </div>
+  <div class="char-body">
+    <div class="char-head">
+      <h3 class="char-title">{{name}}</h3>
+      <span class="char-vital">体力 {{field "hp"}}/{{field "max_hp"}} · 甲 {{field "armor"}}</span>
+    </div>
+    {{#if description}}<p class="char-desc">{{description}}</p>{{/if}}
+    <div class="char-stats">
+      <div class="char-stat"><span>力</span><strong>{{field "attributes.strength"}}</strong></div>
+      <div class="char-stat"><span>敏</span><strong>{{field "attributes.dexterity"}}</strong></div>
+      <div class="char-stat"><span>意</span><strong>{{field "attributes.willpower"}}</strong></div>
+      <div class="char-stat"><span>行装</span><strong>{{field "current_slots"}}/10</strong></div>
+    </div>
+  </div>
+</article>

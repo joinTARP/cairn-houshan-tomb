@@ -1,0 +1,22 @@
+{
+  "name": "封墓玉印",
+  "category": "宝藏",
+  "discovered": false,
+  "description": "一方青白玉方印，印钮雕着伏兽，底边包了一圈旧鎏金，沉手，占 1 格。",
+  "image": "assets/item/封墓玉印.webp",
+  "body": "印底刻着看不懂的旧篆，边角磨得发亮。带出墓外很值钱。",
+  "gmSecret": "唯一一方，放在 [[location/前人暗室]] 北墙石台上。只是值钱的古物，没有法力，拿走不引追杀；带出墓外后在结局交代。",
+  "base_slots": 1,
+  "instance": {
+    "fields": {
+      "slots": {
+        "type": "number",
+        "label": "占格",
+        "compute": "$definition.base_slots"
+      }
+    },
+    "display": [
+      "slots"
+    ]
+  }
+}

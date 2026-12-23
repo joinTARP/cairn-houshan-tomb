@@ -1,0 +1,22 @@
+{
+  "name": "裂纹铜铃",
+  "category": "工具",
+  "discovered": false,
+  "description": "一只长着绿锈的旧铜铃，铃身裂了道细缝，顶上拴着段旧麻绳。占 1 格。",
+  "image": "assets/item/裂纹铜铃.webp",
+  "body": "摇起来声音尖脆，在石室里传得很远。可以手里摇、拴绳远拉，或者直接扔出去引声。",
+  "gmSecret": "放在 [[location/前人暗室]] 北墙石台上。在 [[location/陪葬耳室]] 抛掷或拉响，能把失明干尸引到落点或诱其绕柱收紧铁链。在 [[location/棺室]] 对着 [[monster/守墓骷髅]] 摇响，骷髅会停手顿住一轮（不攻击也不追击，每场只生效一次）。铃声穿墙，会惊动邻室还没失能的敌人。",
+  "base_slots": 1,
+  "instance": {
+    "fields": {
+      "slots": {
+        "type": "number",
+        "label": "占格",
+        "compute": "$definition.base_slots"
+      }
+    },
+    "display": [
+      "slots"
+    ]
+  }
+}

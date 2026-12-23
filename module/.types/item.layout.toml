@@ -1,0 +1,23 @@
+[detail]
+type = "handlebars"
+templateFile = ".types/item-detail.hbs"
+styleFile = ".types/document-layout.css"
+width = 580
+
+[card]
+image = "cover"
+imageAspect = "square"
+descriptionLines = 2
+fields = [ "category", "damage", "armor", "slots", "uses" ]
+
+[reference]
+style = "link"
+
+[hover]
+enabled = true
+width = "md"
+image = "thumbnail"
+imageAspect = "square"
+descriptionLines = 3
+columns = 2
+fields = [ "category", "damage", "armor", "slots", "uses" ]

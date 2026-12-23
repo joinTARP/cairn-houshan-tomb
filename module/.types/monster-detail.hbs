@@ -1,0 +1,46 @@
+<article class="tomb-dossier is-monster">
+  <header class="dossier-split">
+    <div class="dossier-frame is-eerie">
+      <tarp-image field="image" image-aspect="square" alt="{{name}}"></tarp-image>
+    </div>
+    <div class="dossier-meta">
+      <div class="tag-row">
+        {{#if values.kind}}<span class="tomb-tag is-bronze">{{field "kind"}}</span>{{/if}}
+        {{#if values.status}}<span class="tomb-tag">{{field "status"}}</span>{{/if}}
+      </div>
+      <h1 class="dossier-title">{{name}}</h1>
+      {{#if body}}
+        <div class="dossier-lead"><tarp-markdown field="body"></tarp-markdown></div>
+      {{/if}}
+      {{#if values.attributes}}
+        <div class="spec-grid">
+          <div class="spec-pill is-highlight"><span>总体力</span><strong>{{field "hp"}}</strong></div>
+          <div class="spec-pill is-bronze"><span>护甲</span><strong>{{field "armor"}}</strong></div>
+          <div class="spec-pill"><span>力/敏/意</span><strong>{{field "attributes.strength"}}/{{field "attributes.dexterity"}}/{{field "attributes.willpower"}}</strong></div>
+          <div class="spec-pill"><span>数量</span><strong>{{field "count"}}</strong></div>
+        </div>
+      {{/if}}
+    </div>
+  </header>
+
+  {{#if values.attacks.length}}
+    <section class="dossier-section">
+      <h2 class="section-label">攻击方式</h2>
+      <div class="attack-list">
+        {{#each values.attacks}}
+          <div class="attack-row">
+            <div class="attack-head"><strong>{{name}}</strong><span class="attack-dmg">{{damage}}</span></div>
+            {{#if description}}<p class="attack-desc">{{description}}</p>{{/if}}
+          </div>
+        {{/each}}
+      </div>
+    </section>
+  {{/if}}
+
+  {{#if values.gmSecret}}
+    <details class="gm-drawer">
+      <summary><span>主持遭遇资料</span><span>仅主持可见</span></summary>
+      <div class="gm-drawer-body"><tarp-markdown field="gmSecret"></tarp-markdown></div>
+    </details>
+  {{/if}}
+</article>

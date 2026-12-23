@@ -1,0 +1,86 @@
+{
+  "detail": {
+    "type": "handlebars",
+    "templateFile": ".types/character-detail.hbs",
+    "styleFile": ".types/character-detail.css",
+    "width": 640
+  },
+  "card": {
+    "content": {
+      "type": "handlebars",
+      "templateFile": ".types/character-card.hbs",
+      "styleFile": ".types/character-card.css"
+    }
+  },
+  "sheet": {
+    "type": "handlebars",
+    "templateFile": ".types/character-sheet.hbs",
+    "styleFile": ".types/character-sheet.css",
+    "width": 360
+  },
+  "reference": {
+    "style": "link"
+  },
+  "hover": {
+    "enabled": true,
+    "width": "md",
+    "image": "thumbnail",
+    "descriptionLines": 3,
+    "columns": 2,
+    "fields": [
+      "hp",
+      "max_hp",
+      "armor",
+      "current_slots",
+      "deprived"
+    ],
+    "imageAspect": "2:3"
+  },
+  "displayFields": {
+    "packSummary": {
+      "type": "text",
+      "label": "行装摘要",
+      "compute": "self => `${self.current_slots ?? 0} / 10 格`"
+    },
+    "hpPercent": {
+      "type": "number",
+      "label": "体力百分比",
+      "compute": "self => { const max = self.max_hp ?? 0; if (max <= 0) return 0; return Math.max(0, Math.min(100, Math.round(((self.hp ?? 0) / max) * 100))); }"
+    },
+    "hasLight": {
+      "type": "boolean",
+      "label": "持有照明",
+      "compute": "self => (self.equipment ?? []).some(row => row?.state?.lit === true)"
+    },
+    "strDamaged": {
+      "type": "boolean",
+      "label": "力量受损",
+      "compute": "self => (self.attributes?.strength ?? 0) < (self.max_attributes?.strength ?? 0)"
+    },
+    "dexDamaged": {
+      "type": "boolean",
+      "label": "敏捷受损",
+      "compute": "self => (self.attributes?.dexterity ?? 0) < (self.max_attributes?.dexterity ?? 0)"
+    },
+    "wilDamaged": {
+      "type": "boolean",
+      "label": "意志受损",
+      "compute": "self => (self.attributes?.willpower ?? 0) < (self.max_attributes?.willpower ?? 0)"
+    },
+    "packTight": {
+      "type": "boolean",
+      "label": "行装趋满",
+      "compute": "self => (self.current_slots ?? 0) >= 8 && (self.current_slots ?? 0) < 10"
+    },
+    "hasConditions": {
+      "type": "boolean",
+      "label": "存在状态标记",
+      "compute": "self => Boolean(self.overburdened || self.deprived || self.hungry || self.sleep_deprived || (self.effects ?? []).length > 0)"
+    },
+    "hasAlerts": {
+      "type": "boolean",
+      "label": "存在伤势或状态",
+      "compute": "self => Boolean(self.injury?.state || self.overburdened || self.deprived || self.hungry || self.sleep_deprived || (self.effects ?? []).length > 0)"
+    }
+  }
+}

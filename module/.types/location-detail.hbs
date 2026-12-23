@@ -1,0 +1,55 @@
+<article class="tomb-dossier is-location">
+  {{#if image}}
+    <div class="location-banner">
+      <div class="location-badges">
+        {{#if values.kind}}<span class="tomb-tag is-jade">{{field "kind"}}</span>{{/if}}
+        {{#if values.lighting}}
+          <span class="tomb-tag{{#if (eq values.lighting '自然光')}} is-bronze{{/if}}">{{field "lighting"}}</span>
+        {{/if}}
+        {{#if values.danger}}<span class="tomb-tag is-cinnabar">危险 · {{field "danger"}}</span>{{/if}}
+      </div>
+      <tarp-image field="image" image-aspect="3:2" alt="{{name}}"></tarp-image>
+    </div>
+  {{/if}}
+
+  <div class="dossier-meta">
+    {{#unless image}}
+      <div class="tag-row">
+        {{#if values.kind}}<span class="tomb-tag is-jade">{{field "kind"}}</span>{{/if}}
+        {{#if values.lighting}}<span class="tomb-tag{{#if (eq values.lighting '自然光')}} is-bronze{{/if}}">{{field "lighting"}}</span>{{/if}}
+        {{#if values.danger}}<span class="tomb-tag is-cinnabar">危险 · {{field "danger"}}</span>{{/if}}
+      </div>
+    {{/unless}}
+    <h1 class="dossier-title">{{name}}</h1>
+  </div>
+
+  {{#if body}}
+    <section class="dossier-section">
+      <h2 class="section-label">现场所见</h2>
+      <div class="dossier-body"><tarp-markdown field="body"></tarp-markdown></div>
+    </section>
+  {{/if}}
+
+  {{#if values.known_exits.length}}
+    <section class="dossier-section">
+      <h2 class="section-label">已知通路</h2>
+      <div class="exit-list">
+        {{#each values.known_exits}}
+          <span class="exit-chip"><tarp-reference value="{{this}}"></tarp-reference></span>
+        {{/each}}
+      </div>
+    </section>
+  {{/if}}
+
+  {{#if values.gmSecret}}
+    <details class="gm-drawer">
+      <summary><span>主持勘探档案</span><span>仅主持可见</span></summary>
+      <div class="gm-drawer-body">
+        <tarp-markdown field="gmSecret"></tarp-markdown>
+        {{#if values.mechanism_notes}}
+          <div><strong>运行记录：</strong>{{values.mechanism_notes}}</div>
+        {{/if}}
+      </div>
+    </details>
+  {{/if}}
+</article>

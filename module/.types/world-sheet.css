@@ -1,0 +1,106 @@
+.world {
+  --tone-danger: #b53a2f;
+  --tone-warn: #9a6520;
+
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  color: var(--foreground);
+  font-family: var(--font-sans, ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.dark .world {
+  --tone-danger: #df6b5f;
+  --tone-warn: #d4a259;
+}
+
+.world *,
+.world *::before,
+.world *::after {
+  box-sizing: border-box;
+}
+
+.world-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.phase {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.world.is-combat .phase,
+.world.is-defeat .phase {
+  color: var(--tone-danger);
+}
+
+.world.is-rest .phase,
+.world.is-victory .phase {
+  color: var(--tone-warn);
+}
+
+.clock {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 场景与队伍 */
+.world-scenes {
+  display: grid;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  min-width: 0;
+}
+
+.scene-row {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.scene-row + .scene-row {
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+.scene-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.scene-loc {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--foreground);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.scene-meta {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.scene-turn {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+
+.party-line {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}

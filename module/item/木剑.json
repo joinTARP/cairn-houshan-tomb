@@ -1,0 +1,23 @@
+{
+  "category": "武器",
+  "damage": "d8",
+  "discovered": false,
+  "name": "木剑",
+  "description": "一把沉重的硬木仪礼剑，剑身刻着磨淡的旧纹，伤害 d8，占两格。",
+  "image": "assets/item/木剑.webp",
+  "body": "拿在手里很压手，像老木匠用硬桃木削出来的。占 2 格行装，带在身上容易满载。",
+  "gmSecret": "唯一一把，在 [[monster/守墓骷髅]] 手中。劈砍墓中亡灵（[[monster/陪葬者]]、[[monster/守墓骷髅]]）时无视 1 点护甲；打野兽或活人照常减护甲。本身也算一件值钱古物。",
+  "base_slots": 2,
+  "instance": {
+    "fields": {
+      "slots": {
+        "type": "number",
+        "label": "占格",
+        "compute": "$definition.base_slots"
+      }
+    },
+    "display": [
+      "slots"
+    ]
+  }
+}

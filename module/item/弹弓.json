@@ -1,0 +1,23 @@
+{
+  "category": "武器",
+  "damage": "d4",
+  "discovered": false,
+  "name": "弹弓",
+  "description": "一把旧木弹弓，皮筋还有劲，捡地上碎石就能打，伤害 d4，占 1 格。",
+  "image": "assets/item/弹弓.webp",
+  "body": "墓里到处是小石子，不用单算弹药。打人疼但不致命，用来打墙制造声响或试探远处物件很顺手。",
+  "gmSecret": "在 [[location/前人暗室]] 老周的旧帆布包里。用来打远处石壁引开 [[monster/陪葬者]]，或打松砖、试机关时，有视线且做法合理就免骰。",
+  "base_slots": 1,
+  "instance": {
+    "fields": {
+      "slots": {
+        "type": "number",
+        "label": "占格",
+        "compute": "$definition.base_slots"
+      }
+    },
+    "display": [
+      "slots"
+    ]
+  }
+}

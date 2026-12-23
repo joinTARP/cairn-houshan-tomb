@@ -1,0 +1,38 @@
+<section class="chronicle">
+  {{#if display.hasDiscovery}}
+    <div class="marks">
+      {{#if values.secret_door_found}}<span class="mark is-warm">已现暗门</span>{{/if}}
+      {{#if values.cold_light_read}}<span class="mark is-cold">冷光见字</span>{{/if}}
+    </div>
+  {{/if}}
+
+  {{#if values.clues.length}}
+    <div class="clues-block">
+      <div class="block-head">
+        <span>线索笔记</span>
+        <span class="count">{{display.clueCount}} 条</span>
+      </div>
+      <ul class="clue-list">
+        {{#each values.clues}}
+          <li class="clue-item">{{this}}</li>
+        {{/each}}
+      </ul>
+    </div>
+  {{else}}
+    <p class="empty">尚未记下线索。</p>
+  {{/if}}
+
+  {{#if values.treasures_secured.length}}
+    <div class="loot">
+      <div class="block-head">
+        <span>已携财物</span>
+        <span class="count">{{display.treasureCount}} 件</span>
+      </div>
+      <div class="loot-list">
+        {{#each values.treasures_secured}}
+          <span class="loot-item"><tarp-reference value="{{this}}"></tarp-reference></span>
+        {{/each}}
+      </div>
+    </div>
+  {{/if}}
+</section>

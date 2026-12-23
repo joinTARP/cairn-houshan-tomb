@@ -1,0 +1,115 @@
+.chronicle {
+  --tone-warm: #9a6520;
+  --tone-cold: #2f6f73;
+
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  color: var(--foreground);
+  font-family: var(--font-sans, ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.dark .chronicle {
+  --tone-warm: #d4a259;
+  --tone-cold: #6cb8be;
+}
+
+.chronicle *,
+.chronicle *::before,
+.chronicle *::after {
+  box-sizing: border-box;
+}
+
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.mark.is-warm {
+  border-color: color-mix(in srgb, var(--tone-warm) 38%, var(--border));
+  background: color-mix(in srgb, var(--tone-warm) 10%, transparent);
+  color: var(--tone-warm);
+}
+
+.mark.is-cold {
+  border-color: color-mix(in srgb, var(--tone-cold) 40%, var(--border));
+  background: color-mix(in srgb, var(--tone-cold) 10%, transparent);
+  color: var(--tone-cold);
+}
+
+.clues-block,
+.loot {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.loot {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+.clue-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.clue-item {
+  padding-left: 8px;
+  border-left: 2px solid var(--border);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+}
+
+.loot-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.loot-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--muted);
+  font-size: 11.5px;
+}

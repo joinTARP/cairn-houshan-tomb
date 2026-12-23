@@ -1,0 +1,35 @@
+<section class="world{{#if display.isCombat}} is-combat{{/if}}{{#if display.isRest}} is-rest{{/if}}{{#if display.isVictory}} is-victory{{/if}}{{#if display.isDefeat}} is-defeat{{/if}}">
+  <div class="world-top">
+    <span class="phase">{{display.activity}}</span>
+    <span class="clock">{{display.elapsed}} · {{display.turnLabel}}</span>
+  </div>
+
+  <div class="world-scenes">
+    {{#if values.scenes.length}}
+      {{#each values.scenes}}
+        <div class="scene-row">
+          <div class="scene-main">
+            <span class="scene-loc">{{#if location}}<tarp-reference value="{{location}}"></tarp-reference>{{else}}位置未记录{{/if}}</span>
+            {{#if @root.display.hasMultipleScenes}}
+              <span class="scene-meta">{{activity}}{{#if round}} · 第 {{round}} 轮{{/if}}</span>
+            {{else}}
+              {{#if round}}<span class="scene-meta">第 {{round}} 轮</span>{{/if}}
+            {{/if}}
+          </div>
+          {{#if turn}}
+            <div class="scene-turn">当前行动：<tarp-reference value="{{turn}}"></tarp-reference></div>
+          {{/if}}
+        </div>
+      {{/each}}
+    {{else}}
+      <div class="scene-row">
+        <div class="scene-main">
+          <span class="scene-loc"><tarp-reference value="location/墓门"></tarp-reference></span>
+        </div>
+      </div>
+    {{/if}}
+    {{#if display.partyProgress}}
+      <div class="party-line">{{display.partyProgress}}</div>
+    {{/if}}
+  </div>
+</section>

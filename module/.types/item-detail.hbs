@@ -1,0 +1,36 @@
+<article class="tomb-dossier">
+  <header class="dossier-split is-item">
+    <div class="dossier-frame">
+      <tarp-image field="image" image-aspect="square" alt="{{name}}"></tarp-image>
+    </div>
+    <div class="dossier-meta">
+      <div class="tag-row">
+        {{#if values.category}}<span class="tomb-tag is-bronze">{{field "category"}}</span>{{/if}}
+        <span class="tomb-tag">占 {{field "slots"}} 格</span>
+      </div>
+      <h1 class="dossier-title">{{name}}</h1>
+      {{#if description}}
+        <div class="dossier-lead"><tarp-markdown field="description"></tarp-markdown></div>
+      {{/if}}
+      <div class="spec-grid">
+        {{#if values.damage}}<div class="spec-pill is-highlight"><span>伤害</span><strong>{{field "damage"}}</strong></div>{{/if}}
+        {{#if values.armor}}<div class="spec-pill is-bronze"><span>护甲</span><strong>{{field "armor"}}</strong></div>{{/if}}
+        {{#if values.uses}}<div class="spec-pill"><span>使用次数</span><strong>{{field "uses"}}</strong></div>{{/if}}
+      </div>
+    </div>
+  </header>
+
+  {{#if body}}
+    <section class="dossier-section">
+      <h2 class="section-label">器物说明</h2>
+      <div class="dossier-body"><tarp-markdown field="body"></tarp-markdown></div>
+    </section>
+  {{/if}}
+
+  {{#if values.gmSecret}}
+    <details class="gm-drawer">
+      <summary><span>主持备忘</span><span>仅主持可见</span></summary>
+      <div class="gm-drawer-body"><tarp-markdown field="gmSecret"></tarp-markdown></div>
+    </details>
+  {{/if}}
+</article>
